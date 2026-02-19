@@ -1,0 +1,113 @@
+<div class="pet-list-container">
+    <div class="header">
+      <h1>🐾 Pet Store Dashboard</h1>
+      <div class="header-actions">
+        <button class="btn-secondary" routerLink="/register" *ngIf="authService.isAdmin()">
+          + Create User
+        </button>
+        <button class="btn-primary" routerLink="/add" *ngIf="authService.isAdmin()">
+          + Add New Pet
+        </button>
+        <button class="btn-login" routerLink="/login" *ngIf="!authService.isAuthenticated()">
+          Login
+        </button>
+        <div class="user-menu" *ngIf="authService.isAuthenticated()">
+          <span class="user-name">{{ currentUser?.username }} ({{ currentUser?.role }})</span>
+          <button class="btn-logout" (click)="logout()">Logout</button>
+        </div>
+      </div>
+    </div>
+  
+    <!-- Search Bar -->
+    <div class="search-container">
+      <div class="search-box">
+        <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.35-4.35"></path>
+        </svg>
+        <input 
+          type="text" 
+          class="search-input"
+          [(ngModel)]="searchTerm"
+          (ngModelChange)="onSearchChange()"
+          placeholder="Search by name, breed, category..."
+        />
+        <button 
+          class="clear-search" 
+          *ngIf="searchTerm"
+          (click)="clearSearch()"
+          type="button"
+        >
+          ×
+        </button>
+      </div>
+    </div>
+  
+    <div class="filters">
+      <button 
+        [class.active]="selectedStatus === 'all'" 
+        (click)="filterByStatus('all')">
+        All Pets
+      </button>
+      <button 
+        [class.active]="selectedStatus === PetStatus.AVAILABLE" 
+        (click)="filterByStatus(PetStatus.AVAILABLE)">
+        Available
+      </button>
+      <button 
+        [class.active]="selectedStatus === PetStatus.PENDING" 
+        (click)="filterByStatus(PetStatus.PENDING)">
+        Pending
+      </button>
+      <button 
+        [class.active]="selectedStatus === PetStatus.SOLD" 
+        (click)="filterByStatus(PetStatus.SOLD)">
+        Sold
+      </button>
+    </div>
+  
+    <!-- Results Count -->
+    <div class="results-info" *ngIf="searchTerm || selectedStatus !== 'all'">
+      <p>Showing {{ filteredPets.length }} of {{ pets.length }} pets</p>
+    </div>
+  
+    <div class="pet-grid" *ngIf="filteredPets.length > 0; else noPets">
+      <div class="pet-card" *ngFor="let pet of filteredPets">
+        <div class="pet-image">
+          <img 
+            [src]="pet.photoUrls && pet.photoUrls[0] ? pet.photoUrls[0] : 'https://via.placeholder.com/300x200?text=No+Image'" 
+            [alt]="pet.name"
+          />
+          <span class="status-badge" [ngClass]="getStatusClass(pet.status)">
+            {{ pet.status }}
+          </span>
+        </div>
+        
+        <div class="pet-details">
+          <h3>{{ pet.name }}</h3>
+          <p class="category">{{ pet.category }}</p>
+          <p class="description" *ngIf="pet.description">{{ pet.description }}</p>
+          
+          <div class="pet-info">
+            <span *ngIf="pet.breed"><strong>Breed:</strong> {{ pet.breed }}</span>
+            <span *ngIf="pet.age"><strong>Age:</strong> {{ pet.age }} months</span>
+          </div>
+          
+          <div class="pet-footer">
+            <p class="price">RM {{ pet.price }}</p>
+            <div class="actions" *ngIf="authService.isAdmin()">
+              <button class="btn-edit" [routerLink]="['/edit', pet.id]">Edit</button>
+              <button class="btn-delete" (click)="deletePet(pet.id)">Delete</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    <ng-template #noPets>
+      <div class="no-pets">
+        <p>{{ searchTerm ? 'No pets found matching your search.' : 'No pets found. Add your first pet!' }}</p>
+        <button class="btn-primary" routerLink="/add" *ngIf="authService.isAdmin()">+ Add Pet</button>
+      </div>
+    </ng-template>
+  </div>

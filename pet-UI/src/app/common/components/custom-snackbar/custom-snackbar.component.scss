@@ -1,0 +1,138 @@
+.snackbar-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-width: 300px;
+    max-width: 600px;
+    position: relative;
+    overflow: hidden;
+    padding: 8px 0;
+  
+    @media (max-width: 480px) {
+      min-width: 250px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+  }
+  
+  .snackbar-message {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex: 1;
+  
+    @media (max-width: 480px) {
+      width: 100%;
+    }
+  }
+  
+  .snackbar-icon {
+    font-size: 28px;
+    width: 28px;
+    height: 28px;
+    animation: pulse 2s infinite;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+  
+    @media (max-width: 480px) {
+      font-size: 24px;
+      width: 24px;
+      height: 24px;
+    }
+  }
+  
+  .snackbar-text-container {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  
+  .snackbar-type {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    opacity: 0.9;
+    line-height: 1.2;
+  }
+  
+  .snackbar-text {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+    word-break: break-word;
+  
+    @media (max-width: 480px) {
+      font-size: 13px;
+    }
+  }
+  
+  .snackbar-actions {
+    margin-left: 16px;
+  
+    @media (max-width: 480px) {
+      margin-left: 0;
+      align-self: flex-end;
+      width: 100%;
+      display: flex;
+      justify-content: flex-end;
+    }
+  }
+  
+  .snackbar-action-btn {
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    transition: all 0.2s ease;
+  
+    &:hover {
+      transform: scale(1.05);
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+  
+    &:active {
+      transform: scale(0.95);
+    }
+  }
+  
+  .snackbar-progress {
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    opacity: 0.5;
+    border-radius: 0 0 8px 8px;
+  }
+  
+  @keyframes pulse {
+    0% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.1);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  
+  // RTL support
+  [dir="rtl"] {
+    .snackbar-message {
+      flex-direction: row-reverse;
+    }
+  
+    .snackbar-actions {
+      margin-left: 0;
+      margin-right: 16px;
+  
+      @media (max-width: 480px) {
+        margin-right: 0;
+      }
+    }
+  }

@@ -1,0 +1,92 @@
+<div class="login-container">
+  <mat-card class="login-card" appearance="outlined">
+    <mat-card-header class="login-header">
+      <div class="logo-container">
+        <mat-icon class="logo-icon">pets</mat-icon>
+      </div>
+      <mat-card-title>
+        <h1>Welcome Back!</h1>
+      </mat-card-title>
+      <mat-card-subtitle>Sign in to manage your pets</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form (ngSubmit)="onSubmit()" #loginForm="ngForm" class="login-form">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Username</mat-label>
+          <input
+            matInput
+            type="text"
+            id="username"
+            name="username"
+            [(ngModel)]="username"
+            required
+            placeholder="Enter your username"
+            [disabled]="isLoading"
+            autocomplete="username"
+          />
+          <mat-icon matPrefix>person</mat-icon>
+          <mat-error *ngIf="loginForm.submitted && !username">
+            Username is required
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Password</mat-label>
+          <input
+            matInput
+            [type]="hidePassword ? 'password' : 'text'"
+            id="password"
+            name="password"
+            [(ngModel)]="password"
+            required
+            placeholder="Enter your password"
+            [disabled]="isLoading"
+            autocomplete="current-password"
+          />
+          <mat-icon matPrefix>lock</mat-icon>
+          <button
+            mat-icon-button
+            matSuffix
+            type="button"
+            (click)="hidePassword = !hidePassword"
+            [attr.aria-label]="'Hide password'"
+            [attr.aria-pressed]="hidePassword"
+            matTooltip="{{ hidePassword ? 'Show password' : 'Hide password' }}"
+          >
+            <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          <mat-error *ngIf="loginForm.submitted && !password">
+            Password is required
+          </mat-error>
+        </mat-form-field>
+
+        <div class="form-options">
+          <a href="#" class="forgot-password" (click)="forgotPassword($event)">Forgot password?</a>
+        </div>
+
+        <button
+          mat-raised-button
+          color="primary"
+          type="submit"
+          class="login-btn"
+          [disabled]="!loginForm.form.valid || isLoading"
+        >
+          <mat-spinner *ngIf="isLoading" diameter="24" class="spinner"></mat-spinner>
+          <span *ngIf="!isLoading" class="button-text">
+            <mat-icon>login</mat-icon>
+            Sign In
+          </span>
+          <span *ngIf="isLoading" class="button-text">Signing in...</span>
+        </button>
+
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <div class="decorative-elements">
+    <div class="circle circle-1"></div>
+    <div class="circle circle-2"></div>
+    <div class="circle circle-3"></div>
+  </div>
+</div>

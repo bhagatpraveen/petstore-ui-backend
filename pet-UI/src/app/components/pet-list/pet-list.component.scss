@@ -1,0 +1,600 @@
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+
+// Variables
+$primary-color: #3f51b5;
+$accent-color: #ff4081;
+$success-color: #4caf50;
+$warning-color: #ff9800;
+$danger-color: #f44336;
+$text-primary: #212121;
+$text-secondary: #757575;
+$background: #fafafa;
+$border-color: #e0e0e0;
+$card-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+$card-shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.15);
+
+// Mixins
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin transition-smooth {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+// Main Container
+.pet-list-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px;
+  background: $background;
+  min-height: 100vh;
+
+  @media (max-width: 768px) {
+    padding: 16px;
+  }
+}
+
+// Header Section
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  padding: 24px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: $card-shadow;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 600;
+    color: $text-primary;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    @media (max-width: 768px) {
+      font-size: 1.5rem;
+    }
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+
+    @media (max-width: 768px) {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+}
+
+// User Menu
+.user-menu {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  background: #f5f5f5;
+  border-radius: 24px;
+
+  @media (max-width: 768px) {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .user-name {
+    font-size: 0.9rem;
+    color: $text-primary;
+    font-weight: 500;
+
+    @media (max-width: 480px) {
+      font-size: 0.8rem;
+    }
+  }
+}
+
+// Buttons
+button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  @include transition-smooth;
+  font-family: inherit;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $card-shadow-hover;
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  @media (max-width: 480px) {
+    padding: 8px 16px;
+    font-size: 0.85rem;
+  }
+}
+
+.btn-primary {
+  background: $primary-color;
+  color: white;
+
+  &:hover {
+    background: darken($primary-color, 8%);
+  }
+}
+
+.btn-secondary {
+  background: $accent-color;
+  color: white;
+
+  &:hover {
+    background: darken($accent-color, 8%);
+  }
+}
+
+.btn-login {
+  background: transparent;
+  color: $primary-color;
+  border: 2px solid $primary-color;
+
+  &:hover {
+    background: $primary-color;
+    color: white;
+  }
+}
+
+.btn-logout {
+  padding: 6px 16px;
+  background: $danger-color;
+  color: white;
+  font-size: 0.85rem;
+
+  &:hover {
+    background: darken($danger-color, 8%);
+  }
+}
+
+.btn-edit {
+  background: $primary-color;
+  color: white;
+  padding: 8px 16px;
+  font-size: 0.85rem;
+
+  &:hover {
+    background: darken($primary-color, 8%);
+  }
+}
+
+.btn-delete {
+  background: $danger-color;
+  color: white;
+  padding: 8px 16px;
+  font-size: 0.85rem;
+
+  &:hover {
+    background: darken($danger-color, 8%);
+  }
+}
+
+// Filters Section
+.filters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+
+  @media (max-width: 768px) {
+    gap: 8px;
+  }
+
+  button {
+    padding: 12px 24px;
+    background: white;
+    color: $text-secondary;
+    border: 2px solid #e0e0e0;
+    border-radius: 24px;
+    font-weight: 500;
+    text-transform: capitalize;
+
+    @media (max-width: 480px) {
+      padding: 10px 20px;
+      font-size: 0.9rem;
+    }
+
+    &:hover {
+      border-color: $primary-color;
+      color: $primary-color;
+      transform: translateY(-1px);
+    }
+
+    &.active {
+      background: $primary-color;
+      color: white;
+      border-color: $primary-color;
+      box-shadow: 0 2px 8px rgba(63, 81, 181, 0.3);
+    }
+  }
+}
+
+// Pet Grid
+.pet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+  animation: fadeIn 0.5s ease-in;
+
+  @media (max-width: 768px) {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Pet Card
+.pet-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: $card-shadow;
+  @include transition-smooth;
+  display: flex;
+  flex-direction: column;
+
+  &:hover {
+    box-shadow: $card-shadow-hover;
+    transform: translateY(-4px);
+  }
+
+  .pet-image {
+    position: relative;
+    width: 100%;
+    height: 240px;
+    overflow: hidden;
+    background: #f5f5f5;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      @include transition-smooth;
+    }
+
+    &:hover img {
+      transform: scale(1.05);
+    }
+  }
+
+  .status-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+    &.available {
+      background: rgba(76, 175, 80, 0.9);
+      color: white;
+    }
+
+    &.pending {
+      background: rgba(255, 152, 0, 0.9);
+      color: white;
+    }
+
+    &.sold {
+      background: rgba(158, 158, 158, 0.9);
+      color: white;
+    }
+  }
+
+  .pet-details {
+    padding: 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+
+    h3 {
+      margin: 0 0 8px 0;
+      font-size: 1.5rem;
+      color: $text-primary;
+      font-weight: 600;
+    }
+
+    .category {
+      color: $accent-color;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin: 0 0 12px 0;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .description {
+      color: $text-secondary;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin: 0 0 16px 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .pet-info {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding: 12px;
+      background: #f9f9f9;
+      border-radius: 8px;
+
+      span {
+        font-size: 0.9rem;
+        color: $text-secondary;
+
+        strong {
+          color: $text-primary;
+          margin-right: 4px;
+        }
+      }
+    }
+
+    .pet-footer {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 16px;
+      border-top: 1px solid #e0e0e0;
+
+      .price {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: $primary-color;
+        margin: 0;
+      }
+
+      .actions {
+        display: flex;
+        gap: 8px;
+      }
+    }
+  }
+}
+
+// No Pets State
+.no-pets {
+  @include flex-center;
+  flex-direction: column;
+  padding: 80px 20px;
+  text-align: center;
+  background: white;
+  border-radius: 12px;
+  box-shadow: $card-shadow;
+
+  p {
+    font-size: 1.2rem;
+    color: $text-secondary;
+    margin-bottom: 24px;
+  }
+
+  button {
+    margin-top: 16px;
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 1200px) {
+  .pet-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .pet-card {
+    .pet-details {
+      padding: 16px;
+
+      h3 {
+        font-size: 1.25rem;
+      }
+
+      .pet-footer {
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+
+        .actions {
+          width: 100%;
+          
+          button {
+            flex: 1;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Loading and animations
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+// Accessibility
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid $primary-color;
+  outline-offset: 2px;
+}
+
+// Print styles
+@media print {
+  .header-actions,
+  .filters,
+  .actions {
+    display: none;
+  }
+
+  .pet-card {
+    break-inside: avoid;
+  }
+}
+
+// Search Container
+.search-container {
+  margin-bottom: 24px;
+  animation: slideIn 0.4s ease-out;
+}
+
+.search-box {
+  position: relative;
+  max-width: 600px;
+  margin: 0 auto;
+  
+  @media (max-width: 768px) {
+    max-width: 100%;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    color: $text-secondary;
+    pointer-events: none;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 14px 48px 14px 48px;
+    font-size: 1rem;
+    border: 2px solid $border-color;
+    border-radius: 24px;
+    background: white;
+    @include transition-smooth;
+    color: $text-primary;
+
+    &::placeholder {
+      color: #bdbdbd;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: $primary-color;
+      box-shadow: 0 0 0 3px rgba(63, 81, 181, 0.1);
+    }
+
+    &:hover:not(:focus) {
+      border-color: darken($border-color, 10%);
+    }
+
+    @media (max-width: 480px) {
+      padding: 12px 40px 12px 40px;
+      font-size: 0.95rem;
+    }
+  }
+
+  .clear-search {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 28px;
+    height: 28px;
+    border: none;
+    background: $text-secondary;
+    color: white;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    @include transition-smooth;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+
+    &:hover {
+      background: $danger-color;
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    &:active {
+      transform: translateY(-50%) scale(0.95);
+    }
+  }
+}
+
+// Results Info
+.results-info {
+  text-align: center;
+  margin-bottom: 16px;
+  
+  p {
+    font-size: 0.95rem;
+    color: $text-secondary;
+    margin: 0;
+    font-weight: 500;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+

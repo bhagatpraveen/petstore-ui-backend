@@ -1,0 +1,36 @@
+<div class="snackbar-content" [@slideInOut]>
+    <div class="snackbar-message">
+      <mat-icon 
+        class="snackbar-icon" 
+        [style.color]="iconColor"
+        [matTooltip]="data.type | titlecase"
+        matTooltipPosition="above">
+        {{ data.icon || getDefaultIcon() }}
+      </mat-icon>
+      
+      <div class="snackbar-text-container">
+        <span class="snackbar-type">{{ data.type | titlecase }}</span>
+        <span class="snackbar-text">{{ data.message }}</span>
+      </div>
+    </div>
+    
+    <div class="snackbar-actions" *ngIf="data.action">
+      <button 
+        mat-button 
+        class="snackbar-action-btn"
+        [style.color]="iconColor"
+        (click)="dismiss()">
+        {{ data.action }}
+      </button>
+    </div>
+  
+    <!-- Progress bar for auto-dismiss -->
+    <mat-progress-bar
+      *ngIf="showProgress && data.duration"
+      class="snackbar-progress"
+      mode="determinate"
+      [value]="progressValue"
+      [style.background]="progressBackground"
+      [style.height]="'3px'">
+    </mat-progress-bar>
+  </div>
