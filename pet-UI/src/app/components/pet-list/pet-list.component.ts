@@ -91,22 +91,6 @@ export class PetListComponent implements OnInit {
     this.filteredPets = result;
   }
 
-  // deletePet(id: number | undefined): void {
-  //   if (!id) return;
-
-  //   if (confirm('Are you sure you want to delete this pet?')) {
-  //     this.petService.deletePet(id).subscribe({
-  //       next: () => {
-  //         this.snackbar.success('Pet deleted Successfully', 2000);
-  //         this.loadPets();
-  //       },
-  //       error: () => {
-  //         this.snackbar.error("Error deleting pet", 5000);
-  //       }
-  //     });
-  //   }
-  // }
-
   deletePet(id: number | undefined): void {
     if (!id) return;
   
@@ -132,11 +116,11 @@ export class PetListComponent implements OnInit {
   getStatusClass(status: PetStatus): string {
     switch (status) {
       case PetStatus.AVAILABLE:
-        return 'status-available';
+        return 'available';
       case PetStatus.PENDING:
-        return 'status-pending';
+        return 'pending';
       case PetStatus.SOLD:
-        return 'status-sold';
+        return 'sold';
       default:
         return '';
     }

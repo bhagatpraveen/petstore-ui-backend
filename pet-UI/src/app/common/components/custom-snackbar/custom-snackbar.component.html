@@ -16,12 +16,12 @@
     
     <div class="snackbar-actions" *ngIf="data.action">
       <button 
-        mat-button 
-        class="snackbar-action-btn"
-        [style.color]="iconColor"
-        (click)="dismiss()">
-        {{ data.action }}
-      </button>
+      mat-button 
+      class="snackbar-action-btn"
+      [style.color]="iconColor"
+      (click)="onActionClick()">
+      {{ data.action }}
+    </button>
     </div>
   
     <!-- Progress bar for auto-dismiss -->

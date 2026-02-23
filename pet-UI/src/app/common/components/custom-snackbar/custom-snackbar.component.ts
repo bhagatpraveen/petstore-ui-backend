@@ -162,13 +162,7 @@ export class CustomSnackbarComponent implements OnInit, OnDestroy {
     }
   }
 
-  /**
-   * Resume progress bar
-   */
-  resumeProgress(): void {
-    if (this.data.duration && this.remainingTime > 0) {
-      this.startTime = Date.now() - (this.data.duration - this.remainingTime);
-      this.startProgressBar();
-    }
+  onActionClick(): void {
+    this.snackBarRef.dismissWithAction(); 
   }
 }
